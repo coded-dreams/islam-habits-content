@@ -1,7 +1,7 @@
 # Weekly: syncs calculation.json's prayer-method angles/intervals with the Aladhan methods
-# catalogue. Commits only valid changes; large ones also open an issue so they are seen. Any failure
-# opens an issue and leaves the live file as it was. Commits a heartbeat every run (see
-# update-wmm.yml).
+# catalogue, for the authorities the official-timetable watchdog does not fit (it pins the ones it
+# does). Commits only valid changes. Never fails and never opens an issue: on any problem the live
+# file is left as it was. Commits a heartbeat every run (see update-wmm.yml).
 name: Update prayer methods
 on:
   schedule:
@@ -9,7 +9,6 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-  issues: write
 concurrency:
   group: content-update
   cancel-in-progress: false
@@ -18,14 +17,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        continue-on-error: true
       - uses: actions/setup-python@v5
+        continue-on-error: true
         with:
           python-version: "3.12"
       - name: Update from Aladhan
+        continue-on-error: true
         run: python scripts/update_methods.py | tee update.log
-      - name: Validate
-        run: python scripts/validate.py
+      - name: Keep only a valid calculation.json
+        continue-on-error: true
+        run: python scripts/validate.py || git checkout -- calculation.json
       - name: Commit
+        continue-on-error: true
         run: |
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .last-checked/methods
           git config user.name "github-actions[bot]"
@@ -35,17 +39,3 @@ jobs:
           git commit -m "$msg" -m "$(cat update.log)" || exit 0
           git pull --rebase
           git push
-      - name: Flag notable changes
-        if: success() && hashFiles('changes.md') != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Prayer method parameters changed" --body-file changes.md
-      - name: Report failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          title="Prayer method update failed"
-          body="The weekly method sync failed, so calculation.json was left unchanged and the app keeps its current parameters. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
-          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

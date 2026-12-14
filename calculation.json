@@ -18,7 +18,8 @@
     },
     "UMM_AL_QURA": {
       "fajrAngle": 18.5,
-      "ishaInterval": 90
+      "ishaInterval": 90,
+      "ramadanIshaInterval": 120
     },
     "KARACHI": {
       "fajrAngle": 18.0,
@@ -45,19 +46,119 @@
       "ishaInterval": 0
     },
     "TURKEY": {
-      "fajrAngle": 18.0,
+      "fajrAngle": 18.1,
       "ishaAngle": 17.0,
-      "ishaInterval": 0
+      "ishaInterval": 0,
+      "adjustments": {
+        "fajr": 0,
+        "sunrise": -8,
+        "dhuhr": 5,
+        "asr": 4,
+        "maghrib": 7,
+        "isha": 0
+      },
+      "rounding": "up"
     },
     "JAKIM": {
-      "fajrAngle": 20.0,
-      "ishaAngle": 18.0,
-      "ishaInterval": 0
+      "fajrAngle": 17.5,
+      "ishaAngle": 19.0,
+      "ishaInterval": 0,
+      "adjustments": {
+        "fajr": -1,
+        "sunrise": -1,
+        "dhuhr": 2,
+        "asr": 1,
+        "maghrib": 1,
+        "isha": -3
+      },
+      "rounding": "up"
     },
     "KEMENAG": {
       "fajrAngle": 20.0,
       "ishaAngle": 18.0,
-      "ishaInterval": 0
+      "ishaInterval": 0,
+      "adjustments": {
+        "fajr": 2,
+        "sunrise": -4,
+        "dhuhr": 3,
+        "asr": 2,
+        "maghrib": 3,
+        "isha": 2
+      },
+      "rounding": "up"
+    },
+    "BOSNIA": {
+      "fajrAngle": 18.0,
+      "ishaAngle": 15.9,
+      "ishaInterval": 0,
+      "adjustments": {
+        "fajr": 0,
+        "sunrise": -6,
+        "dhuhr": 1,
+        "asr": 0,
+        "maghrib": 6,
+        "isha": 1
+      },
+      "rounding": "nearest"
+    },
+    "MOROCCO": {
+      "fajrAngle": 19.1,
+      "ishaAngle": 16.8,
+      "ishaInterval": 0,
+      "adjustments": {
+        "fajr": 0,
+        "sunrise": -4,
+        "dhuhr": 5,
+        "asr": 1,
+        "maghrib": 5,
+        "isha": 1
+      },
+      "rounding": "nearest"
+    },
+    "OMAN": {
+      "fajrAngle": 18.1,
+      "ishaAngle": 17.7,
+      "ishaInterval": 0,
+      "adjustments": {
+        "fajr": 0,
+        "sunrise": 0,
+        "dhuhr": 5,
+        "asr": 5,
+        "maghrib": 5,
+        "isha": 1
+      },
+      "rounding": "up"
     }
+  },
+  "countries": {
+    "SA": "UMM_AL_QURA",
+    "AE": "DUBAI",
+    "QA": "QATAR",
+    "KW": "KUWAIT",
+    "SG": "SINGAPORE",
+    "EG": "EGYPTIAN",
+    "PK": "KARACHI",
+    "IN": "KARACHI",
+    "BD": "KARACHI",
+    "AF": "KARACHI",
+    "US": "NORTH_AMERICA",
+    "CA": "NORTH_AMERICA",
+    "TR": "TURKEY",
+    "MY": "JAKIM",
+    "ID": "KEMENAG",
+    "BN": "SINGAPORE",
+    "MA": "MOROCCO",
+    "BA": "BOSNIA",
+    "OM": "OMAN"
+  },
+  "hanafiAsrCountries": [
+    "AF",
+    "BD",
+    "IN",
+    "PK"
+  ],
+  "highLatitude": {
+    "fromLatitude": 48.0,
+    "method": "MOONSIGHTING_COMMITTEE"
   }
 }

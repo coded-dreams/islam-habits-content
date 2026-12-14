@@ -1,0 +1,63 @@
+# Daily, unattended: fits calculation.json to each authority's own published prayer timetable.
+#
+#   1. scripts/official_sources.py  fetches the official timetables (all open, no sign-up) into
+#                                   official/samples.json, keeping a rolling year per place
+#   2. watchdog/ (Kotlin)           measures them against the app's own Adhan calculation and
+#                                   finds the best-fitting parameters -> official/fit.json
+#   3. scripts/watchdog.py          applies a fit only when it clearly does better, two runs agree
+#                                   and it is inside the safety limits; pins fitted authorities
+#                                   from the Aladhan sync; writes official/verified.json (the
+#                                   app's release test) and official/log.md
+#
+# It never fails and never contacts anyone: every step continues on error, a calculation.json that
+# does not validate is put back before anything is committed, and the log is the only record.
+name: Official timetable watchdog
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: content-update
+  cancel-in-progress: false
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        continue-on-error: true
+      - uses: actions/setup-python@v5
+        continue-on-error: true
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        continue-on-error: true
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+          cache-dependency-path: watchdog/*.gradle.kts
+      - name: Fetch official timetables
+        continue-on-error: true
+        run: python scripts/official_sources.py
+      - name: Fit
+        continue-on-error: true
+        working-directory: watchdog
+        run: ./gradlew -q --no-daemon installDist && build/install/watchdog/bin/watchdog ../official/samples.json ../calculation.json ../official/fit.json
+      - name: Decide and apply
+        continue-on-error: true
+        run: python scripts/watchdog.py
+      - name: Keep only a valid calculation.json
+        continue-on-error: true
+        run: python scripts/validate.py || git checkout -- calculation.json
+      - name: Commit
+        continue-on-error: true
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .last-checked/official
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add calculation.json official/samples.json official/fit.json official/state.json official/verified.json official/log.md .last-checked/official
+          if git diff --cached --quiet calculation.json; then msg="Official timetable check: parameters unchanged"; else msg="Prayer parameters fitted to official timetables"; fi
+          git commit -m "$msg" -m "$(tail -n 20 official/log.md)" || exit 0
+          for attempt in 1 2 3; do git pull --rebase && git push && break; sleep 20; done

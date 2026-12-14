@@ -3,8 +3,10 @@
 Aladhan (api.aladhan.com/v1/methods) is the widely used public catalogue of the calculation
 authorities' twilight angles and intervals. For each authority the app knows, its Fajr angle and
 its Isha angle or interval are copied in; nothing else in the file is touched (per-prayer minute
-adjustments stay as they are). Prints what changed; writes `changes.md` for the workflow when a
-change is large enough to be worth a human glance. Non-zero exit on any failure.
+adjustments stay as they are). Authorities fitted to their own official timetable by the watchdog
+(listed in official/state.json) are left alone: their official times outrank Aladhan's catalogue.
+Prints what changed. Never fails the workflow and never contacts anyone: on any problem the file is
+left as it was.
 """
 import json
 import os
@@ -32,9 +34,16 @@ ALADHAN_TO_APP = {
     "JAKIM": "JAKIM",
     "KEMENAG": "KEMENAG",
 }
-# A change at least this big is still applied, but also reported for a human to see.
-NOTABLE_ANGLE_DEGREES = 1.0
-NOTABLE_INTERVAL_MINUTES = 5
+STATE_PATH = os.path.join(calcdata.ROOT, "official", "state.json")
+
+
+def pinned():
+    """Authorities the watchdog fits to their official timetable."""
+    try:
+        with open(STATE_PATH, encoding="utf-8") as f:
+            return set(json.load(f).get("fitted", []))
+    except (OSError, ValueError):
+        return set()
 
 
 def parse_isha(value):
@@ -56,11 +65,14 @@ def main():
 
     data = calcdata.load(calcdata.METHODS_PATH)
     methods = data.setdefault("methods", {})
-    changes, notable = [], []
+    skip = pinned()
+    changes = []
     for aladhan_key, app_key in ALADHAN_TO_APP.items():
+        if app_key in skip:
+            continue
         params = (catalogue.get(aladhan_key) or {}).get("params") or {}
         if "Fajr" not in params or "Isha" not in params:
-            notable.append(f"- {app_key}: Aladhan no longer lists Fajr/Isha for {aladhan_key}; left unchanged")
+            print(f"{app_key}: Aladhan no longer lists Fajr/Isha for {aladhan_key}; left unchanged")
             continue
         incoming = {"fajrAngle": float(params["Fajr"]), **parse_isha(params["Isha"])}
         current = methods.get(app_key, {})
@@ -74,10 +86,6 @@ def main():
             if before == after:
                 continue
             changes.append(f"- {app_key}.{field}: {before} -> {after}")
-            if before is not None and after is not None:
-                limit = NOTABLE_INTERVAL_MINUTES if field == "ishaInterval" else NOTABLE_ANGLE_DEGREES
-                if abs(after - before) >= limit:
-                    notable.append(f"- {app_key}.{field}: {before} -> {after}")
         methods[app_key] = merged
 
     if not changes:
@@ -85,10 +93,11 @@ def main():
         return
     calcdata.write(calcdata.METHODS_PATH, data)
     print("Methods updated:\n" + "\n".join(changes))
-    if notable:
-        with open(os.path.join(calcdata.ROOT, "changes.md"), "w", encoding="utf-8") as f:
-            f.write("The weekly method sync applied these notable changes:\n\n" + "\n".join(notable) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except BaseException as e:  # never fail the workflow; the file stays as it was
+        print(f"Aladhan sync skipped: {type(e).__name__}: {e}")
+    sys.exit(0)

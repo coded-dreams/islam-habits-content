@@ -5,3 +5,5 @@ description: Public pages for the Islam Habits Android app, by Coded Dreams.
 exclude:
   - scripts
   - .last-checked
+  - official
+  - watchdog

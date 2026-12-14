@@ -27,6 +27,8 @@ MAX_BYTES = {METHODS_PATH: 64 * 1024, MODEL_PATH: 1536 * 1024}
 KNOWN_METHOD_KEYS = {
     "MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI", "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT",
     "SINGAPORE", "NORTH_AMERICA", "TURKEY", "JAKIM", "KEMENAG",
+    # App 1.4 onward (older versions ignore these keys).
+    "MOROCCO", "BOSNIA", "OMAN", "MOONSIGHTING_COMMITTEE",
 }
 ADJUSTMENT_KEYS = ("fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha")
 
@@ -74,8 +76,29 @@ def validate(path, data):
             errors.append("magnetic-model.json holds only schemaVersion and wmm")
         if "wmm" not in data:
             errors.append("magnetic-model.json needs a wmm model")
-    elif set(data) - {"schemaVersion", "methods"}:
-        errors.append("calculation.json holds only schemaVersion and methods")
+    elif set(data) - {"schemaVersion", "methods", "countries", "hanafiAsrCountries", "highLatitude"}:
+        errors.append("calculation.json holds only schemaVersion, methods, countries, hanafiAsrCountries and highLatitude")
+
+    # App 1.4 onward (older versions read methods only): which authority AUTO uses per country,
+    # where AUTO's Asr is Hanafi, and the authority AUTO uses at high latitudes.
+    countries = data.get("countries")
+    if countries is not None:
+        if not isinstance(countries, dict) or not all(
+            re.fullmatch(r"[A-Z]{2}", c) and k in KNOWN_METHOD_KEYS for c, k in countries.items()
+        ):
+            errors.append("countries must map two-letter country codes to known method keys")
+    hanafi = data.get("hanafiAsrCountries")
+    if hanafi is not None and not (
+        isinstance(hanafi, list) and all(isinstance(c, str) and re.fullmatch(r"[A-Z]{2}", c) for c in hanafi)
+    ):
+        errors.append("hanafiAsrCountries must be a list of two-letter country codes")
+    high = data.get("highLatitude")
+    if high is not None and not (
+        isinstance(high, dict) and set(high) == {"fromLatitude", "method"}
+        and _finite(high["fromLatitude"]) and 40 <= high["fromLatitude"] <= 66
+        and high["method"] in KNOWN_METHOD_KEYS
+    ):
+        errors.append("highLatitude must be {fromLatitude: 40..66, method: a known method key}")
 
     w = data.get("wmm")
     if w is not None:
@@ -110,13 +133,19 @@ def validate(path, data):
                 errors.append(f"{where}.{angle} must be 0..25 degrees")
         if "ishaInterval" in m and not (isinstance(m["ishaInterval"], int) and 0 <= m["ishaInterval"] <= 150):
             errors.append(f"{where}.ishaInterval must be an integer 0..150 minutes")
+        if "ramadanIshaInterval" in m and not (
+            isinstance(m["ramadanIshaInterval"], int) and 1 <= m["ramadanIshaInterval"] <= 150
+        ):
+            errors.append(f"{where}.ramadanIshaInterval must be an integer 1..150 minutes")
+        if "rounding" in m and m["rounding"] not in ("nearest", "up"):
+            errors.append(f"{where}.rounding must be \"nearest\" or \"up\"")
         adj = m.get("adjustments")
         if adj is not None:
             if not isinstance(adj, dict) or set(adj) - set(ADJUSTMENT_KEYS):
                 errors.append(f"{where}.adjustments has unknown keys")
             elif not all(isinstance(v, int) and -30 <= v <= 30 for v in adj.values()):
                 errors.append(f"{where}.adjustments must be integers within +/-30 minutes")
-        unknown = set(m) - {"fajrAngle", "ishaAngle", "ishaInterval", "adjustments"}
+        unknown = set(m) - {"fajrAngle", "ishaAngle", "ishaInterval", "adjustments", "rounding", "ramadanIshaInterval"}
         if unknown:
             errors.append(f"{where}: unknown fields {sorted(unknown)}")
     return errors

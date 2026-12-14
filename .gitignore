@@ -2,3 +2,6 @@ changes.md
 dead-videos.md
 update.log
 __pycache__/
+watchdog/build/
+watchdog/.gradle/
+watchdog/.kotlin/
