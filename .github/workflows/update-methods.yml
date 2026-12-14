@@ -15,21 +15,30 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out
         continue-on-error: true
-      - uses: actions/setup-python@v5
-        continue-on-error: true
-        with:
-          python-version: "3.12"
+        timeout-minutes: 10
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 50 origin main
+          git checkout -q -B main FETCH_HEAD
+          git branch -q --set-upstream-to=origin/main main
       - name: Update from Aladhan
         continue-on-error: true
-        run: python scripts/update_methods.py | tee update.log
+        timeout-minutes: 10
+        run: python3 scripts/update_methods.py | tee update.log
       - name: Keep only a valid calculation.json
         continue-on-error: true
-        run: python scripts/validate.py || git checkout -- calculation.json
+        timeout-minutes: 10
+        run: python3 scripts/validate.py || git checkout -- calculation.json
       - name: Commit
         continue-on-error: true
+        timeout-minutes: 10
         run: |
           date -u +"%Y-%m-%dT%H:%M:%SZ" > .last-checked/methods
           git config user.name "github-actions[bot]"
@@ -37,5 +46,4 @@ jobs:
           git add calculation.json .last-checked/methods
           if git diff --cached --quiet calculation.json; then msg="Prayer methods check: already current"; else msg="Prayer methods synced from Aladhan"; fi
           git commit -m "$msg" -m "$(cat update.log)" || exit 0
-          git pull --rebase
-          git push
+          for attempt in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 20; done

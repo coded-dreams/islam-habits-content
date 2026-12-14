@@ -13,6 +13,9 @@ dependencies {
     implementation("org.json:json:20250517")
 }
 
-kotlin { jvmToolchain(21) }
+// No toolchain pinned: it builds with whichever JDK 17+ runs Gradle, so a change in the runner's
+// preinstalled JDKs can never stop the watchdog.
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
+java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
 
 application { mainClass.set("FitKt") }
