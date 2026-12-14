@@ -43,6 +43,22 @@ private val AUTHORITIES = mapOf(
     "OMAN" to Authority(CalculationMethod.OTHER, 18.0, 18.0),
 )
 
+/**
+ * Each authority's own published rule, independent of any timetable source: its twilight angles
+ * (Turkey and Singapore: Adhan's method, adjustments included). A fit whose times move further than
+ * watchdog.py allows from these is refused, so a wrong or tampered source - a mirror above all -
+ * can never steer prayer times far, however gradually.
+ */
+private val ANCHORS = mapOf(
+    "JAKIM" to (CalculationMethod.OTHER to (18.0 to 18.0)), // JAKIM's Subuh 18 since 2019, Isyak 18
+    "KEMENAG" to (CalculationMethod.OTHER to (20.0 to 18.0)), // Kemenag's Subuh -20, Isya -18
+    "SINGAPORE" to (CalculationMethod.SINGAPORE to null),
+    "TURKEY" to (CalculationMethod.TURKEY to null),
+    "MOROCCO" to (CalculationMethod.OTHER to (19.0 to 17.0)), // Habous's Fajr 19, Isha 17
+    "BOSNIA" to (CalculationMethod.OTHER to (18.0 to 17.0)),
+    "OMAN" to (CalculationMethod.OTHER to (18.0 to 18.0)),
+)
+
 // Safety limits: a fit outside them is never proposed (the watchdog keeps the current values).
 private const val MIN_ANGLE = 12.0
 private const val MAX_ANGLE = 20.0
@@ -104,7 +120,22 @@ fun main(args: Array<String>) {
         entry.put("current", current.toJson())
             .put("currentStats", statsJson(evaluate(authority, current, samples)))
             .put("currentRecentStats", statsJson(evaluate(authority, current, recent)))
+        val anchor = ANCHORS[key]?.let { (method, angles) ->
+            method.parameters.let { base ->
+                if (angles == null) base else base.copy(fajrAngle = angles.first, ishaAngle = angles.second)
+            }.copy(madhab = Madhab.SHAFI)
+        }
+        val anchorTimes = anchor?.let { a -> samples.map { times(a, it) } }
+        fun fromAnchor(p: Params): Int? = anchorTimes?.let { reference ->
+            val params = adhanParams(authority, p)
+            samples.indices.maxOfOrNull { i ->
+                val shown = times(params, samples[i])
+                shown.indices.maxOf { j -> (abs(shown[j] - reference[i][j]) / 60).toInt() }
+            }
+        }
+        entry.put("currentFromAnchor", fromAnchor(current))
         runCatching { fit(authority, current, samples) }.getOrNull()?.let { fitted ->
+            entry.put("candidateFromAnchor", fromAnchor(fitted))
             entry.put("candidate", fitted.toJson())
                 .put("candidateStats", statsJson(evaluate(authority, fitted, samples)))
                 .put("candidateRecentStats", statsJson(evaluate(authority, fitted, recent)))
@@ -112,6 +143,7 @@ fun main(args: Array<String>) {
         // Minutes only: a few weeks cannot tell an angle from a minute offset (see the year-long
         // fit above), so the angles stay and the year-long fit moves them once the days pile up.
         runCatching { fit(authority, current, recent, keepAngles = true) }.getOrNull()?.let { fitted ->
+            entry.put("recentCandidateFromAnchor", fromAnchor(fitted))
             entry.put("recentCandidate", fitted.toJson())
                 .put("recentCandidateRecentStats", statsJson(evaluate(authority, fitted, recent)))
         }

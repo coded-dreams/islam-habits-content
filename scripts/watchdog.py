@@ -14,6 +14,10 @@ authority with an official timetable:
   fit that holds, while a fit to the recent days alone (minutes only) matches them: then that
   recent fit is used, and the authority's days outside the recent window are dropped so the new
   rules are learned from here on (the year-long fit moves the angles as the days pile up again).
+- No fit is applied whose times would sit more than MAX_FROM_ANCHOR_MINUTES from the authority's
+  own published rule (its twilight angles, computed independently of any timetable source; see
+  ANCHORS in watchdog/). A wrong or tampered source - a mirror above all - can steer prayer times no
+  further than that, however slowly it tries.
 - Every applied value is inside the safety limits (the fitter never proposes anything else, and
   calcdata.validate refuses to write anything else); nothing outside them ever reaches phones.
 
@@ -60,6 +64,7 @@ RECENT_DAYS_AFTER = 30
 # Every n-th official day goes into verified.json: enough for the release test, a small file.
 VERIFIED_EVERY_NTH_DAY = 5
 LOG_LINES = 400
+MAX_FROM_ANCHOR_MINUTES = 15
 
 
 def load(path, default):
@@ -171,6 +176,11 @@ def main(argv):
                 chosen, chosen_stats = entry["candidate"], cand_stats
                 why = "fewer days more than a minute off" if better else "now within the verified bar"
 
+        if chosen is not None:
+            from_anchor = entry.get("recentCandidateFromAnchor" if why.startswith("its recent") else "candidateFromAnchor")
+            if from_anchor is None or from_anchor > MAX_FROM_ANCHOR_MINUTES:
+                log.append(f"- {key}: fit refused: {from_anchor} minutes from the authority's published rule (limit {MAX_FROM_ANCHOR_MINUTES}); kept as they are")
+                chosen = None
         if chosen is not None:
             new_method = to_method(chosen, methods.get(key))
             if apply_now or state["pending"].get(key) == new_method:
