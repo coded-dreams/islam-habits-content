@@ -23,3 +23,5 @@
 - nothing to change; every authority as before
 ## 2026-12-16
 - nothing to change; every authority as before
+## 2026-12-17
+- nothing to change; every authority as before
