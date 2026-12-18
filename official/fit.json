@@ -44,19 +44,19 @@
   "candidateRecentStats": {
    "asr": {
     "within1": 38,
-    "exact": 20,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
    "sunrise": {
     "within1": 38,
-    "exact": 18,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
    "isha": {
     "within1": 38,
-    "exact": 18,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
@@ -74,7 +74,7 @@
    },
    "maghrib": {
     "within1": 38,
-    "exact": 24,
+    "exact": 26,
     "maxGap": 1,
     "n": 38
    }
@@ -121,19 +121,19 @@
   "recentCandidateRecentStats": {
    "asr": {
     "within1": 38,
-    "exact": 20,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
    "sunrise": {
     "within1": 38,
-    "exact": 18,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
    "isha": {
     "within1": 38,
-    "exact": 20,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
@@ -151,7 +151,7 @@
    },
    "maghrib": {
     "within1": 38,
-    "exact": 24,
+    "exact": 26,
     "maxGap": 1,
     "n": 38
    }
@@ -160,7 +160,7 @@
    "adjustments": {
     "asr": 0,
     "sunrise": -6,
-    "isha": 0,
+    "isha": 1,
     "dhuhr": 1,
     "fajr": 0,
     "maghrib": 6
@@ -198,23 +198,23 @@
    "ishaAngle": 15.9,
    "ishaInterval": 0
   },
-  "recentCandidateFromAnchor": 12,
+  "recentCandidateFromAnchor": 11,
   "currentRecentStats": {
    "asr": {
     "within1": 38,
-    "exact": 20,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
    "sunrise": {
     "within1": 38,
-    "exact": 18,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
    "isha": {
     "within1": 38,
-    "exact": 18,
+    "exact": 19,
     "maxGap": 1,
     "n": 38
    },
@@ -232,7 +232,7 @@
    },
    "maghrib": {
     "within1": 38,
-    "exact": 24,
+    "exact": 26,
     "maxGap": 1,
     "n": 38
    }
@@ -243,48 +243,48 @@
   "candidateFromAnchor": 1,
   "currentStats": {
    "asr": {
-    "within1": 637,
+    "within1": 641,
     "exact": 279,
     "maxGap": 2,
-    "n": 648
+    "n": 654
    },
    "sunrise": {
-    "within1": 648,
-    "exact": 359,
+    "within1": 654,
+    "exact": 362,
     "maxGap": 1,
-    "n": 648
+    "n": 654
    },
    "isha": {
-    "within1": 643,
+    "within1": 649,
     "exact": 229,
     "maxGap": 2,
-    "n": 648
+    "n": 654
    },
    "dhuhr": {
-    "within1": 648,
-    "exact": 340,
+    "within1": 654,
+    "exact": 341,
     "maxGap": 1,
-    "n": 648
+    "n": 654
    },
    "fajr": {
-    "within1": 648,
-    "exact": 575,
+    "within1": 654,
+    "exact": 579,
     "maxGap": 1,
-    "n": 648
+    "n": 654
    },
    "maghrib": {
-    "within1": 647,
+    "within1": 653,
     "exact": 331,
     "maxGap": 2,
-    "n": 648
+    "n": 654
    }
   },
   "currentFromAnchor": 1,
   "recentSamples": 114,
   "candidateRecentStats": {
    "asr": {
-    "within1": 103,
-    "exact": 27,
+    "within1": 101,
+    "exact": 23,
     "maxGap": 2,
     "n": 114
    },
@@ -296,72 +296,72 @@
    },
    "isha": {
     "within1": 112,
-    "exact": 16,
+    "exact": 13,
     "maxGap": 2,
     "n": 114
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 35,
+    "exact": 33,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 107,
+    "exact": 105,
     "maxGap": 1,
     "n": 114
    },
    "maghrib": {
     "within1": 113,
-    "exact": 21,
+    "exact": 17,
     "maxGap": 2,
     "n": 114
    }
   },
   "candidateStats": {
    "asr": {
-    "within1": 637,
+    "within1": 641,
     "exact": 279,
     "maxGap": 2,
-    "n": 648
+    "n": 654
    },
    "sunrise": {
-    "within1": 648,
-    "exact": 359,
+    "within1": 654,
+    "exact": 362,
     "maxGap": 1,
-    "n": 648
+    "n": 654
    },
    "isha": {
-    "within1": 643,
+    "within1": 649,
     "exact": 229,
     "maxGap": 2,
-    "n": 648
+    "n": 654
    },
    "dhuhr": {
-    "within1": 648,
-    "exact": 340,
+    "within1": 654,
+    "exact": 341,
     "maxGap": 1,
-    "n": 648
+    "n": 654
    },
    "fajr": {
-    "within1": 648,
-    "exact": 575,
+    "within1": 654,
+    "exact": 579,
     "maxGap": 1,
-    "n": 648
+    "n": 654
    },
    "maghrib": {
-    "within1": 647,
+    "within1": 653,
     "exact": 331,
     "maxGap": 2,
-    "n": 648
+    "n": 654
    }
   },
-  "samples": 648,
+  "samples": 654,
   "recentCandidateRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 76,
+    "exact": 78,
     "maxGap": 1,
     "n": 114
    },
@@ -373,25 +373,25 @@
    },
    "isha": {
     "within1": 114,
-    "exact": 96,
+    "exact": 99,
     "maxGap": 1,
     "n": 114
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 79,
+    "exact": 81,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 107,
+    "exact": 105,
     "maxGap": 1,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 92,
+    "exact": 96,
     "maxGap": 1,
     "n": 114
    }
@@ -441,8 +441,8 @@
   "recentCandidateFromAnchor": 1,
   "currentRecentStats": {
    "asr": {
-    "within1": 103,
-    "exact": 27,
+    "within1": 101,
+    "exact": 23,
     "maxGap": 2,
     "n": 114
    },
@@ -454,25 +454,25 @@
    },
    "isha": {
     "within1": 112,
-    "exact": 16,
+    "exact": 13,
     "maxGap": 2,
     "n": 114
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 35,
+    "exact": 33,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 107,
+    "exact": 105,
     "maxGap": 1,
     "n": 114
    },
    "maghrib": {
     "within1": 113,
-    "exact": 21,
+    "exact": 17,
     "maxGap": 2,
     "n": 114
    }
@@ -519,43 +519,43 @@
    }
   },
   "currentFromAnchor": 5,
-  "recentSamples": 69,
+  "recentSamples": 63,
   "candidateRecentStats": {
    "asr": {
-    "within1": 69,
-    "exact": 22,
+    "within1": 63,
+    "exact": 19,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "sunrise": {
-    "within1": 69,
-    "exact": 20,
+    "within1": 63,
+    "exact": 18,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "isha": {
-    "within1": 69,
-    "exact": 59,
+    "within1": 63,
+    "exact": 54,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "dhuhr": {
-    "within1": 69,
-    "exact": 59,
+    "within1": 63,
+    "exact": 53,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "fajr": {
-    "within1": 69,
-    "exact": 61,
+    "within1": 63,
+    "exact": 56,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "maghrib": {
-    "within1": 69,
-    "exact": 33,
+    "within1": 63,
+    "exact": 30,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    }
   },
   "candidateStats": {
@@ -599,40 +599,40 @@
   "samples": 276,
   "recentCandidateRecentStats": {
    "asr": {
-    "within1": 69,
-    "exact": 47,
+    "within1": 63,
+    "exact": 44,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "sunrise": {
-    "within1": 69,
-    "exact": 20,
+    "within1": 63,
+    "exact": 18,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "isha": {
-    "within1": 69,
-    "exact": 59,
+    "within1": 63,
+    "exact": 54,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "dhuhr": {
-    "within1": 69,
-    "exact": 59,
+    "within1": 63,
+    "exact": 53,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "fajr": {
-    "within1": 69,
-    "exact": 61,
+    "within1": 63,
+    "exact": 56,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "maghrib": {
-    "within1": 69,
-    "exact": 33,
+    "within1": 63,
+    "exact": 30,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    }
   },
   "recentCandidate": {
@@ -680,40 +680,40 @@
   "recentCandidateFromAnchor": 5,
   "currentRecentStats": {
    "asr": {
-    "within1": 69,
-    "exact": 22,
+    "within1": 63,
+    "exact": 19,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "sunrise": {
-    "within1": 69,
-    "exact": 20,
+    "within1": 63,
+    "exact": 18,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "isha": {
-    "within1": 69,
-    "exact": 59,
+    "within1": 63,
+    "exact": 54,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "dhuhr": {
-    "within1": 69,
-    "exact": 59,
+    "within1": 63,
+    "exact": 53,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "fajr": {
-    "within1": 69,
-    "exact": 61,
+    "within1": 63,
+    "exact": 56,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    },
    "maghrib": {
-    "within1": 69,
-    "exact": 33,
+    "within1": 63,
+    "exact": 30,
     "maxGap": 1,
-    "n": 69
+    "n": 63
    }
   }
  },
@@ -762,19 +762,19 @@
   "candidateRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 97,
+    "exact": 98,
     "maxGap": 1,
     "n": 114
    },
    "sunrise": {
-    "within1": 86,
-    "exact": 30,
+    "within1": 87,
+    "exact": 29,
     "maxGap": 2,
     "n": 114
    },
    "isha": {
     "within1": 114,
-    "exact": 45,
+    "exact": 47,
     "maxGap": 1,
     "n": 114
    },
@@ -786,13 +786,13 @@
    },
    "fajr": {
     "within1": 113,
-    "exact": 53,
+    "exact": 54,
     "maxGap": 2,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 81,
+    "exact": 80,
     "maxGap": 1,
     "n": 114
    }
@@ -839,19 +839,19 @@
   "recentCandidateRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 97,
+    "exact": 98,
     "maxGap": 1,
     "n": 114
    },
    "sunrise": {
-    "within1": 86,
-    "exact": 30,
+    "within1": 87,
+    "exact": 29,
     "maxGap": 2,
     "n": 114
    },
    "isha": {
     "within1": 114,
-    "exact": 69,
+    "exact": 67,
     "maxGap": 1,
     "n": 114
    },
@@ -863,13 +863,13 @@
    },
    "fajr": {
     "within1": 113,
-    "exact": 53,
+    "exact": 54,
     "maxGap": 2,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 81,
+    "exact": 80,
     "maxGap": 1,
     "n": 114
    }
@@ -920,19 +920,19 @@
   "currentRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 97,
+    "exact": 98,
     "maxGap": 1,
     "n": 114
    },
    "sunrise": {
-    "within1": 86,
-    "exact": 30,
+    "within1": 87,
+    "exact": 29,
     "maxGap": 2,
     "n": 114
    },
    "isha": {
     "within1": 114,
-    "exact": 45,
+    "exact": 47,
     "maxGap": 1,
     "n": 114
    },
@@ -944,13 +944,13 @@
    },
    "fajr": {
     "within1": 113,
-    "exact": 53,
+    "exact": 54,
     "maxGap": 2,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 81,
+    "exact": 80,
     "maxGap": 1,
     "n": 114
    }
@@ -997,43 +997,43 @@
    }
   },
   "currentFromAnchor": 0,
-  "recentSamples": 23,
+  "recentSamples": 21,
   "candidateRecentStats": {
    "asr": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 10,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "sunrise": {
-    "within1": 23,
-    "exact": 12,
+    "within1": 21,
+    "exact": 11,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "isha": {
-    "within1": 23,
-    "exact": 13,
+    "within1": 21,
+    "exact": 12,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "dhuhr": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 10,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "fajr": {
-    "within1": 23,
-    "exact": 18,
+    "within1": 21,
+    "exact": 16,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "maghrib": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 10,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    }
   },
   "candidateStats": {
@@ -1077,40 +1077,40 @@
   "samples": 201,
   "recentCandidateRecentStats": {
    "asr": {
-    "within1": 23,
-    "exact": 23,
+    "within1": 21,
+    "exact": 21,
     "maxGap": 0,
-    "n": 23
+    "n": 21
    },
    "sunrise": {
-    "within1": 23,
-    "exact": 23,
+    "within1": 21,
+    "exact": 21,
     "maxGap": 0,
-    "n": 23
+    "n": 21
    },
    "isha": {
-    "within1": 23,
-    "exact": 22,
+    "within1": 21,
+    "exact": 20,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "dhuhr": {
-    "within1": 23,
-    "exact": 23,
+    "within1": 21,
+    "exact": 21,
     "maxGap": 0,
-    "n": 23
+    "n": 21
    },
    "fajr": {
-    "within1": 23,
-    "exact": 21,
+    "within1": 21,
+    "exact": 19,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "maghrib": {
-    "within1": 23,
-    "exact": 23,
+    "within1": 21,
+    "exact": 21,
     "maxGap": 0,
-    "n": 23
+    "n": 21
    }
   },
   "recentCandidate": {
@@ -1158,40 +1158,40 @@
   "recentCandidateFromAnchor": 1,
   "currentRecentStats": {
    "asr": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 10,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "sunrise": {
-    "within1": 23,
-    "exact": 12,
+    "within1": 21,
+    "exact": 11,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "isha": {
-    "within1": 23,
-    "exact": 12,
+    "within1": 21,
+    "exact": 11,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "dhuhr": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 10,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "fajr": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 9,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    },
    "maghrib": {
-    "within1": 23,
-    "exact": 11,
+    "within1": 21,
+    "exact": 10,
     "maxGap": 1,
-    "n": 23
+    "n": 21
    }
   }
  },
@@ -1258,19 +1258,19 @@
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 101,
+    "exact": 100,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 96,
+    "exact": 97,
     "maxGap": 1,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 84,
+    "exact": 85,
     "maxGap": 1,
     "n": 114
    }
@@ -1335,19 +1335,19 @@
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 101,
+    "exact": 100,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 96,
+    "exact": 97,
     "maxGap": 1,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 84,
+    "exact": 85,
     "maxGap": 1,
     "n": 114
    }
@@ -1416,19 +1416,19 @@
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 101,
+    "exact": 100,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 96,
+    "exact": 97,
     "maxGap": 1,
     "n": 114
    },
    "maghrib": {
     "within1": 114,
-    "exact": 84,
+    "exact": 85,
     "maxGap": 1,
     "n": 114
    }
@@ -1479,13 +1479,13 @@
   "candidateRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 38,
+    "exact": 35,
     "maxGap": 1,
     "n": 114
    },
    "sunrise": {
     "within1": 114,
-    "exact": 77,
+    "exact": 78,
     "maxGap": 1,
     "n": 114
    },
@@ -1497,13 +1497,13 @@
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 61,
+    "exact": 62,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 99,
+    "exact": 97,
     "maxGap": 1,
     "n": 114
    },
@@ -1556,13 +1556,13 @@
   "recentCandidateRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 83,
+    "exact": 81,
     "maxGap": 1,
     "n": 114
    },
    "sunrise": {
     "within1": 114,
-    "exact": 98,
+    "exact": 97,
     "maxGap": 1,
     "n": 114
    },
@@ -1637,13 +1637,13 @@
   "currentRecentStats": {
    "asr": {
     "within1": 114,
-    "exact": 38,
+    "exact": 35,
     "maxGap": 1,
     "n": 114
    },
    "sunrise": {
     "within1": 114,
-    "exact": 77,
+    "exact": 78,
     "maxGap": 1,
     "n": 114
    },
@@ -1655,13 +1655,13 @@
    },
    "dhuhr": {
     "within1": 114,
-    "exact": 61,
+    "exact": 62,
     "maxGap": 1,
     "n": 114
    },
    "fajr": {
     "within1": 114,
-    "exact": 99,
+    "exact": 97,
     "maxGap": 1,
     "n": 114
    },
