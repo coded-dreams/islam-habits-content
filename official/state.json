@@ -1,7 +1,7 @@
 {
  "authorities": {
   "BOSNIA": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 2,
     "dhuhr": 1,
@@ -22,7 +22,7 @@
    }
   },
   "JAKIM": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 2,
     "dhuhr": 1,
@@ -43,7 +43,7 @@
    }
   },
   "KEMENAG": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 1,
     "dhuhr": 1,
@@ -64,7 +64,7 @@
    }
   },
   "MOROCCO": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 1,
     "dhuhr": 1,
@@ -73,19 +73,19 @@
     "maghrib": 2,
     "sunrise": 2
    },
-   "samples": 276,
+   "samples": 303,
    "verified": true,
    "withinOneMinute": {
     "asr": 1.0,
     "dhuhr": 1.0,
     "fajr": 1.0,
     "isha": 1.0,
-    "maghrib": 0.996,
-    "sunrise": 0.986
+    "maghrib": 0.997,
+    "sunrise": 0.987
    }
   },
   "OMAN": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 2,
     "dhuhr": 1,
@@ -106,7 +106,7 @@
    }
   },
   "SINGAPORE": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 1,
     "dhuhr": 1,
@@ -127,7 +127,7 @@
    }
   },
   "TURKEY": {
-   "checked": "2026-12-29",
+   "checked": "2026-12-30",
    "maxGapMinutes": {
     "asr": 2,
     "dhuhr": 1,
@@ -136,10 +136,10 @@
     "maghrib": 2,
     "sunrise": 1
    },
-   "samples": 687,
+   "samples": 690,
    "verified": true,
    "withinOneMinute": {
-    "asr": 0.961,
+    "asr": 0.959,
     "dhuhr": 1.0,
     "fajr": 1.0,
     "isha": 0.983,
