@@ -55,3 +55,5 @@
 - nothing to change; every authority as before
 ## 2027-01-01
 - nothing to change; every authority as before
+## 2027-01-02
+- nothing to change; every authority as before
